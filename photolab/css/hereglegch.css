@@ -1,0 +1,107 @@
+/* PhotoLab - ерөнхий загвар (3-р гишүүний хэсэг) */
+:root {
+  --bg: #111111;
+  --panel: rgba(30, 30, 30, 0.88);
+  --panel-border: #3a3a3a;
+  --text: #e8e8e8;
+  --muted: #a0a0a0;
+  --accent: #f2f2f2;
+  --danger: #ff6b6b;
+  --ok: #5fd38d;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg) url("../images/hereglegch-bg.png") center top / cover no-repeat fixed;
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+main { flex: 1; padding: 48px 0; }
+
+/* Navbar */
+.navbar { background: rgba(10, 10, 10, 0.9); border-bottom: 1px solid var(--panel-border); }
+.navbar-brand { font-weight: 700; letter-spacing: 1px; color: var(--accent) !important; }
+.navbar .nav-link { color: var(--muted); }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: var(--accent); }
+
+/* Самбар */
+.card-panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.page-title { font-weight: 600; margin-bottom: 20px; }
+.muted { color: var(--muted); }
+
+/* Форм */
+.form-control, .form-select {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  color: var(--text);
+}
+.form-control:focus, .form-select:focus {
+  background: #222;
+  color: var(--text);
+  border-color: #bbb;
+  box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .1);
+}
+.form-control::placeholder { color: #777; }
+.form-label { font-size: .9rem; color: var(--muted); }
+.error-text { color: var(--danger); font-size: .85rem; min-height: 1.1em; }
+
+/* Товч */
+.btn-light-pl { background: var(--accent); color: #111; border: none; font-weight: 600; }
+.btn-light-pl:hover { background: #fff; color: #000; }
+.btn-outline-pl { border: 1px solid #777; color: var(--text); background: transparent; }
+.btn-outline-pl:hover { background: #333; color: #fff; }
+
+/* Профайл зураг */
+.avatar {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #555;
+  background: #222;
+}
+
+/* Урьдчилан харах зураг */
+.preview-img {
+  max-width: 100%; max-height: 260px;
+  border-radius: 8px; border: 1px solid #444;
+  display: none; margin-top: 12px;
+}
+
+/* Хайлтын үр дүн */
+.result-card {
+  background: #1c1c1c; border: 1px solid #333; border-radius: 10px;
+  padding: 16px; height: 100%;
+  transition: transform .15s, border-color .15s;
+}
+.result-card:hover { transform: translateY(-3px); border-color: #888; }
+.badge-type { background: #3a3a3a; color: #ddd; font-weight: 500; }
+mark { background: #f2f2f2; color: #111; padding: 0 2px; border-radius: 3px; }
+
+/* Захиалгын статус */
+.alert-pl { border-radius: 8px; padding: 10px 14px; display: none; }
+.alert-pl.ok { display: block; background: rgba(95,211,141,.12); border: 1px solid var(--ok); color: var(--ok); }
+.alert-pl.err { display: block; background: rgba(255,107,107,.12); border: 1px solid var(--danger); color: var(--danger); }
+
+footer {
+  background: rgba(10, 10, 10, 0.9);
+  border-top: 1px solid var(--panel-border);
+  color: var(--muted);
+  text-align: center;
+  padding: 16px 0;
+  font-size: .9rem;
+}
+
+@media (max-width: 576px) {
+  main { padding: 24px 0; }
+  .card-panel { padding: 20px; }
+}
